@@ -1,6 +1,6 @@
 [gd_resource type="Resource" script_class="Sound" format=3 uid="uid://cidjeyokt7w45"]
 
-[ext_resource type="AudioStream" uid="uid://cely7wxvf43cg" path="res://_assets/audio/stone-step.wav" id="1_7tb0v"]
+[ext_resource type="AudioStream" uid="uid://cely7wxvf43cg" path="res://_assets/audio/footsteps/stone-step.wav" id="1_7tb0v"]
 [ext_resource type="Script" uid="uid://cunvt610nr3rx" path="res://_resources/sound.gd" id="2_bxktp"]
 
 [resource]

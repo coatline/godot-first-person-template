@@ -34,32 +34,32 @@ grow_vertical = 2
 
 [node name="AudioButton" parent="VBoxContainer" unique_id=774751590 instance=ExtResource("2_7qqcy")]
 layout_mode = 2
-text = "Audio"
-focus_neighbor_top = NodePath("../AudioButton")
-focus_neighbor_bottom = NodePath("../DisplayButton")
 focus_neighbor_left = NodePath("../AudioButton")
+focus_neighbor_top = NodePath("../AudioButton")
 focus_neighbor_right = NodePath("../AudioButton")
+focus_neighbor_bottom = NodePath("../DisplayButton")
+text = "Audio"
 
 [node name="DisplayButton" parent="VBoxContainer" unique_id=1074123260 instance=ExtResource("2_7qqcy")]
 layout_mode = 2
-text = "Display"
-focus_neighbor_top = NodePath("../AudioButton")
-focus_neighbor_bottom = NodePath("../GameplayButton")
 focus_neighbor_left = NodePath("../DisplayButton")
+focus_neighbor_top = NodePath("../AudioButton")
 focus_neighbor_right = NodePath("../DisplayButton")
+focus_neighbor_bottom = NodePath("../GameplayButton")
+text = "Display"
 
 [node name="GameplayButton" parent="VBoxContainer" unique_id=1936241254 instance=ExtResource("2_7qqcy")]
 layout_mode = 2
-text = "Gameplay"
-focus_neighbor_top = NodePath("../DisplayButton")
-focus_neighbor_bottom = NodePath("../ControlsButton")
 focus_neighbor_left = NodePath("../GameplayButton")
+focus_neighbor_top = NodePath("../DisplayButton")
 focus_neighbor_right = NodePath("../GameplayButton")
+focus_neighbor_bottom = NodePath("../ControlsButton")
+text = "Gameplay"
 
 [node name="ControlsButton" parent="VBoxContainer" unique_id=42989124 instance=ExtResource("2_7qqcy")]
 layout_mode = 2
-text = "Controls"
-focus_neighbor_top = NodePath("../GameplayButton")
-focus_neighbor_bottom = NodePath("../ControlsButton")
 focus_neighbor_left = NodePath("../ControlsButton")
+focus_neighbor_top = NodePath("../GameplayButton")
 focus_neighbor_right = NodePath("../ControlsButton")
+focus_neighbor_bottom = NodePath("../ControlsButton")
+text = "Controls"

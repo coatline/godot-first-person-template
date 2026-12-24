@@ -35,36 +35,36 @@ grow_vertical = 2
 
 [node name="ResolutionDropdown" type="OptionButton" parent="VBoxContainer" unique_id=1355117018]
 layout_mode = 2
-focus_neighbor_top = NodePath("../ResolutionDropdown")
-focus_neighbor_bottom = NodePath("../WindowModeDropdown")
 focus_neighbor_left = NodePath("../ResolutionDropdown")
+focus_neighbor_top = NodePath("../ResolutionDropdown")
 focus_neighbor_right = NodePath("../ResolutionDropdown")
+focus_neighbor_bottom = NodePath("../WindowModeDropdown")
 
 [node name="WindowModeDropdown" type="OptionButton" parent="VBoxContainer" unique_id=1651369259]
 layout_mode = 2
-focus_neighbor_top = NodePath("../ResolutionDropdown")
-focus_neighbor_bottom = NodePath("../MonitorDropdown")
 focus_neighbor_left = NodePath("../WindowModeDropdown")
+focus_neighbor_top = NodePath("../ResolutionDropdown")
 focus_neighbor_right = NodePath("../WindowModeDropdown")
+focus_neighbor_bottom = NodePath("../MonitorDropdown")
 
 [node name="MonitorDropdown" type="OptionButton" parent="VBoxContainer" unique_id=297831911]
 layout_mode = 2
-focus_neighbor_top = NodePath("../WindowModeDropdown")
-focus_neighbor_bottom = NodePath("../FPSLimitDropdown")
 focus_neighbor_left = NodePath("../MonitorDropdown")
+focus_neighbor_top = NodePath("../WindowModeDropdown")
 focus_neighbor_right = NodePath("../MonitorDropdown")
+focus_neighbor_bottom = NodePath("../FPSLimitDropdown")
 
 [node name="FPSLimitDropdown" type="OptionButton" parent="VBoxContainer" unique_id=1211920805]
 layout_mode = 2
-focus_neighbor_top = NodePath("../MonitorDropdown")
-focus_neighbor_bottom = NodePath("../ResetButton")
 focus_neighbor_left = NodePath("../FPSLimitDropdown")
+focus_neighbor_top = NodePath("../MonitorDropdown")
 focus_neighbor_right = NodePath("../FPSLimitDropdown")
+focus_neighbor_bottom = NodePath("../ResetButton")
 
 [node name="ResetButton" parent="VBoxContainer" unique_id=1011998306 instance=ExtResource("2_lhvu4")]
 layout_mode = 2
-text = "Reset"
-focus_neighbor_top = NodePath("../FPSLimitDropdown")
-focus_neighbor_bottom = NodePath("../ResetButton")
 focus_neighbor_left = NodePath("../ResetButton")
+focus_neighbor_top = NodePath("../FPSLimitDropdown")
 focus_neighbor_right = NodePath("../ResetButton")
+focus_neighbor_bottom = NodePath("../ResetButton")
+text = "Reset"
