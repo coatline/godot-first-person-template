@@ -30,7 +30,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193, 0, -0.197)
 
 [node name="PunchableHand" type="Sprite3D" parent="RightArm" unique_id=1585077204 node_paths=PackedStringArray("punch_strike_cast_3d", "object_holder")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24437329)
-pixel_size = 0.0015
+pixel_size = 0.0022
 texture = ExtResource("5_t5yip")
 script = ExtResource("6_1xrg1")
 punch_strike_cast_3d = NodePath("PunchStrikeCast3D")

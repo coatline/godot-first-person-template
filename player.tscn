@@ -46,8 +46,8 @@ audio_clips = Array[AudioStream]([ExtResource("34_hl5qd")])
 metadata/_custom_type_script = "uid://cunvt610nr3rx"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_80nbo"]
-radius = 0.2
-height = 0.90908206
+radius = 0.35
+height = 1.7
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mwb40"]
 margin = 0.001
@@ -58,6 +58,9 @@ height = 0.9
 collision_layer = 8
 collision_mask = 9
 script = ExtResource("1_ibah8")
+mode_manager = NodePath("PlayerModeMachine")
+object_holder = NodePath("Head/HeadOffset/Camera3D/PlayerObjectHolder")
+health = NodePath("Health")
 movement_state_machine = NodePath("MovementStateMachine")
 player_controller = NodePath("PlayerController")
 stamina_component = NodePath("StaminaComponent")
@@ -65,9 +68,6 @@ walk_movement_state = NodePath("MovementStateMachine/WalkMovementState")
 registered_object = NodePath("RegisteredObject")
 player_head = NodePath("Head")
 interactor = NodePath("Head/HeadOffset/Camera3D/InteractRaycast")
-mode_manager = NodePath("PlayerModeMachine")
-object_holder = NodePath("Head/HeadOffset/Camera3D/PlayerObjectHolder")
-health = NodePath("Health")
 
 [node name="PlayerController" type="Node" parent="." unique_id=910801088 node_paths=PackedStringArray("player", "player_head", "mode_manager", "object_holder", "movement_state_machine", "stamina_component", "interactor")]
 script = ExtResource("37_khis8")
@@ -79,10 +79,10 @@ movement_state_machine = NodePath("../MovementStateMachine")
 stamina_component = NodePath("../StaminaComponent")
 interactor = NodePath("../Head/HeadOffset/Camera3D/InteractRaycast")
 
-[node name="PlayerModeMachine" type="Node" parent="." unique_id=1816338607 node_paths=PackedStringArray("player_controller", "health")]
+[node name="PlayerModeMachine" type="Node" parent="." unique_id=1816338607 node_paths=PackedStringArray("health", "player_controller")]
 script = ExtResource("3_ny14h")
-player_controller = NodePath("../PlayerController")
 health = NodePath("../Health")
+player_controller = NodePath("../PlayerController")
 
 [node name="Health" type="Node" parent="." unique_id=1296243176 node_paths=PackedStringArray("body", "root_node")]
 script = ExtResource("32_efrwb")
@@ -152,7 +152,7 @@ script = ExtResource("37_b88wv")
 movement_state_machine = NodePath("../MovementStateMachine")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1799772422]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46532026, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.855775, 0)
 layers = 2
 mesh = SubResource("CapsuleMesh_80nbo")
 
@@ -161,7 +161,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45750776, 0)
 shape = SubResource("CapsuleShape3D_mwb40")
 
 [node name="Head" type="Node3D" parent="." unique_id=1474192869 node_paths=PackedStringArray("movement_state_machine", "sprint_state", "walk_state", "camera", "character_body_3d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78007305, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
 script = ExtResource("2_g1dw6")
 movement_state_machine = NodePath("../MovementStateMachine")
 sprint_state = NodePath("../MovementStateMachine/SprintMovementState")
@@ -202,7 +202,7 @@ head = NodePath("../../..")
 actor = NodePath("../../../..")
 
 [node name="PlayerObjectHolder" parent="Head/HeadOffset/Camera3D" unique_id=1309896110 node_paths=PackedStringArray("stamina_component", "source_actor", "character_body_3d") instance=ExtResource("23_1xqrm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27667606, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07074827, -0.41940558, -0.2447241)
 script = ExtResource("24_ny14h")
 stamina_component = NodePath("../../../../StaminaComponent")
 source_actor = NodePath("../../../..")

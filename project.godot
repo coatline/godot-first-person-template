@@ -593,9 +593,9 @@ drop_item={
 "meta_pressed": false,
 "pressed": false,
 "keycode": 0,
-"physical_keycode": 70,
+"physical_keycode": 81,
 "key_label": 0,
-"unicode": 102,
+"unicode": 113,
 "location": 0,
 "echo": false,
 "script": null
