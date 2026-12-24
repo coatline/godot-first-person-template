@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Sound" format=3 uid="uid://lpaqkc8nksb5"]
+
+[ext_resource type="AudioStream" uid="uid://ddjvpnm7jhxvh" path="res://_assets/audio/throw.wav" id="1_gprfe"]
+[ext_resource type="Script" uid="uid://cunvt610nr3rx" path="res://_resources/sound.gd" id="2_8roun"]
+
+[resource]
+script = ExtResource("2_8roun")
+audio_clips = Array[AudioStream]([ExtResource("1_gprfe")])
+metadata/_custom_type_script = "uid://cunvt610nr3rx"

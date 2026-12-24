@@ -13,7 +13,7 @@ static func volume_to_db(volume: float) -> float:
 		return -80.0
 	if volume >= 1.0:
 		return 0.0
-	return 66.4 * log(volume) / log(10.0)
+	return 33.22 * log(volume) / log(10.0)
 
 # Linear multiplier equivalent of volume_to_db (for volume_linear-style properties).
 static func volume_to_linear(volume: float) -> float:
@@ -68,12 +68,18 @@ func _set_pause_behavior(player: Node, pause_on_pause: bool) -> void:
 		player.process_mode = Node.PROCESS_MODE_ALWAYS
 
 func play_sound(sound: Sound, position: Variant, volume: float = DEFAULT_VOLUME, pause_on_pause: bool = true) -> void:
+	if sound == null:
+		push_warning("Sound is null!")
+		print_stack()
+		return
 	play_audio_stream(sound.get_random_sound(), position, volume, true, sound.max_carry_distance, sound.pitch_shift, sound.pitch_variation, pause_on_pause)
 
 func play_sound_non_spatial(sound: Sound, volume: float = DEFAULT_VOLUME, pause_on_pause: bool = true) -> void:
+	if sound == null:
+		return
 	play_audio_stream(sound.get_random_sound(), null, volume, false, sound.max_carry_distance, sound.pitch_shift, sound.pitch_variation, pause_on_pause)
 
-func play_audio_stream(stream: AudioStream, position: Variant = null, volume: float = DEFAULT_VOLUME, spatial: bool = true, max_distance: float = 35.0, pitch_shift: float = 1.0, pitch_variation: float = 0.0, pause_on_pause: bool = true) -> void:
+func play_audio_stream(stream: AudioStream, position: Variant = null, volume: float = DEFAULT_VOLUME, spatial: bool = true, max_distance: float = 3500.0, pitch_shift: float = 1.0, pitch_variation: Vector2 = Vector2.ZERO, pause_on_pause: bool = true) -> void:
 	if stream == null:
 		push_warning("Attempted to play a null audio stream.")
 		return
@@ -86,7 +92,7 @@ func play_audio_stream(stream: AudioStream, position: Variant = null, volume: fl
 			player.position = position
 			player.volume_db = volume_to_db(volume)
 			player.max_distance = max_distance
-			player.pitch_scale = pitch_shift + randf_range(-pitch_variation, pitch_variation)
+			player.pitch_scale = pitch_shift + randf_range(pitch_variation.x, pitch_variation.y)
 			player.play()
 		elif position is Vector3:
 			var player: AudioStreamPlayer3D = _get_player_from_pool(pool_3d, _add_to_pool_3d) as AudioStreamPlayer3D
@@ -95,7 +101,7 @@ func play_audio_stream(stream: AudioStream, position: Variant = null, volume: fl
 			player.position = position
 			player.volume_db = volume_to_db(volume)
 			player.max_distance = max_distance
-			player.pitch_scale = pitch_shift + randf_range(-pitch_variation, pitch_variation)
+			player.pitch_scale = pitch_shift + randf_range(pitch_variation.x, pitch_variation.y)
 			player.play()
 		else:
 			push_error("Spatial sound requires Vector2 or Vector3 position.")
@@ -104,5 +110,5 @@ func play_audio_stream(stream: AudioStream, position: Variant = null, volume: fl
 		_set_pause_behavior(player, pause_on_pause)
 		player.stream = stream
 		player.volume_db = volume_to_db(volume)
-		player.pitch_scale = pitch_shift + randf_range(-pitch_variation, pitch_variation)
+		player.pitch_scale = pitch_shift + randf_range(pitch_variation.x, pitch_variation.y)
 		player.play()

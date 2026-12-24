@@ -25,6 +25,13 @@ func register_object(obj: RegisteredObject):
 	
 	type_id_to_objects[obj.type.type_id].append(obj)
 
+func unregister_object(obj: RegisteredObject):
+	if uuid_to_object.get(obj.unique_id) == obj:
+		uuid_to_object.erase(obj.unique_id)
+	
+	if type_id_to_objects.has(obj.type.type_id):
+		type_id_to_objects[obj.type.type_id].erase(obj)
+
 func get_uuid(prefix: String = "") -> String:
 	var time = Time.get_ticks_usec()
 	var random = randi()
@@ -34,7 +41,7 @@ func get_closest_object_of_type(type_id: String, requester_pos: Vector3) -> Regi
 	if type_id_to_objects.has(type_id) == false or type_id_to_objects[type_id].is_empty():
 		return null
 	
-	return Utils.get_closest_object(type_id_to_objects[type_id], requester_pos)
+	return Utils.get_closest_object_xz(type_id_to_objects[type_id], requester_pos)
 
 func get_random_object(type: Variant) -> Variant:
 	var array = uuid_to_object.get(type)
@@ -42,9 +49,9 @@ func get_random_object(type: Variant) -> Variant:
 		return array.pick_random()
 	return null
 
-func spawn_node(scene: PackedScene, position: Vector3) -> Node:
+func spawn_node(scene: PackedScene, _position: Vector3) -> Node:
 	var instance = scene.instantiate()
+	instance.position = _position
 	get_tree().current_scene.add_child(instance)
-	instance.global_position = position
 	
 	return instance

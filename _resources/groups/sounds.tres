@@ -5,5 +5,5 @@
 [resource]
 script = ExtResource("1_jucvy")
 base_folder = "res://_resources/sounds"
-paths = Array[String](["res://_resources/sounds/grass_footstep.tres", "res://_resources/sounds/stone_footstep.tres"])
+paths = Array[String](["res://_resources/sounds/drop_sound.tres", "res://_resources/sounds/grass_footstep.tres", "res://_resources/sounds/pick_up_sound.tres", "res://_resources/sounds/stone_footstep.tres"])
 metadata/_custom_type_script = "uid://bgi7p73y3jila"

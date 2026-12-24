@@ -11,6 +11,7 @@
 [ext_resource type="PackedScene" uid="uid://u84lttyi2qk2" path="res://ui_menu_controller.tscn" id="9_vef74"]
 [ext_resource type="Script" uid="uid://dj030yid3gybu" path="res://day_night_cycle.gd" id="10_dnc"]
 [ext_resource type="Shader" uid="uid://bstdm0m3r1a1i" path="res://star_dome.gdshader" id="11_star"]
+[ext_resource type="Script" uid="uid://bk4qjs68alrxd" path="res://game.gd" id="12_game"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_stars"]
 render_priority = 0
@@ -103,7 +104,9 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.5, 0)
 
-[node name="Game" type="Node" unique_id=1709350126]
+[node name="Game" type="Node" unique_id=1709350126 node_paths=PackedStringArray("player")]
+script = ExtResource("12_game")
+player = NodePath("Player")
 
 [node name="WorldRegistry" type="Node" parent="." unique_id=1874097782]
 script = ExtResource("5_wrg1")

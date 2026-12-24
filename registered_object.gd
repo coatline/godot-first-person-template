@@ -8,7 +8,7 @@ class_name RegisteredObject
 
 func _ready():
 	if type == null:
-		push_warning("Type not set on object %s! Not registering." % name)
+		push_warning("Type not set on object %s! Not registering." % get_parent().name)
 		return
 	
 	if unique_id == "":
@@ -20,5 +20,8 @@ func get_save_data() -> Dictionary:
 	return {"type_id": type.type_id, "uuid": unique_id}
 
 func load_save_data(save_data: Dictionary):
+	# Remove the registration made under the auto-generated id in _ready so
+	# loading a save doesn't leave a stale entry behind.
+	WorldRegistry.I.unregister_object(self)
 	unique_id = save_data["uuid"]
 	WorldRegistry.I.register_object(self)

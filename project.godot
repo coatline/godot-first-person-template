@@ -35,6 +35,13 @@ window/stretch/aspect="expand"
 
 enabled=PackedStringArray("res://addons/godot_resource_groups/plugin.cfg")
 
+[global_group]
+
+interactable=""
+saveable=""
+attackable="has a \"receive_attack\" function"
+player_team=""
+
 [godot_resource_groups]
 
 auto_rebuild=true
@@ -834,6 +841,8 @@ DEBUG_decrement_time_small={
 
 3d_physics/layer_1="world"
 3d_physics/layer_2="interactable"
+3d_physics/layer_4="actor"
+3d_physics/layer_6="holdable_object"
 
 [physics]
 

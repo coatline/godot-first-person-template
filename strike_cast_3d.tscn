@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bssov22o5o2x7"]
+
+[ext_resource type="Script" uid="uid://cyvguegct5xxp" path="res://strike_cast.gd" id="1_eclaj"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_svdf4"]
+radius = 0.22
+
+[node name="StrikeCast3D" type="ShapeCast3D" unique_id=1249837876]
+enabled = false
+shape = SubResource("SphereShape3D_svdf4")
+target_position = Vector3(0, 0, 0)
+collision_mask = 15
+script = ExtResource("1_eclaj")

@@ -22,14 +22,16 @@ script = ExtResource("5_r2ac5")
 audio_clips = Array[AudioStream]([ExtResource("4_4ay1v")])
 metadata/_custom_type_script = "uid://cunvt610nr3rx"
 
-[node name="BaseHoldableObject" type="RigidBody3D" unique_id=414722430 node_paths=PackedStringArray("rb", "collider", "_interact_point", "registered_object") groups=["saveable"]]
-collision_layer = 3
+[node name="BaseHoldableObject" type="RigidBody3D" unique_id=414722430 node_paths=PackedStringArray("registered_object", "collider", "hold_position", "rb") groups=["saveable"]]
+collision_layer = 34
+collision_mask = 41
+contact_monitor = true
+max_contacts_reported = 1
 script = ExtResource("1_hhpbg")
-rb = NodePath(".")
-collider = NodePath("CollisionShape3D")
-display_name = "Ball"
-_interact_point = NodePath(".")
 registered_object = NodePath("RegisteredObject")
+collider = NodePath("CollisionShape3D")
+hold_position = NodePath("HoldPosition")
+rb = NodePath(".")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1732444656]
 shape = SubResource("SphereShape3D_fc0e3")
@@ -44,3 +46,5 @@ root = NodePath("..")
 script = ExtResource("3_fyikd")
 sound = SubResource("Resource_j865k")
 rb = NodePath("..")
+
+[node name="HoldPosition" type="Marker3D" parent="." unique_id=1218892097]

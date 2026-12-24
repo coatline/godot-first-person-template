@@ -1,0 +1,2 @@
+extends ObjectHolder
+class_name PlayerObjectHolder

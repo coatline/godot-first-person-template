@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://1o006tucpaf"]
+
+[ext_resource type="Script" uid="uid://bax5mqaw2277s" path="res://object_holder.gd" id="1_md508"]
+[ext_resource type="Resource" uid="uid://lpaqkc8nksb5" path="res://_resources/sounds/drop_sound.tres" id="2_k7uy5"]
+[ext_resource type="Resource" uid="uid://cvsm17x3t7d3u" path="res://_resources/sounds/pick_up_sound.tres" id="3_f45yv"]
+[ext_resource type="AnimationLibrary" uid="uid://vqb3fu0hnd8e" path="res://_resources/animations/arm_animations.res" id="4_1xrg1"]
+[ext_resource type="Texture2D" uid="uid://duqmcftysj0dv" path="res://_assets/sprites/player_hand.png" id="5_t5yip"]
+[ext_resource type="Script" uid="uid://cqvx0pglsmcmo" path="res://punchable_hand.gd" id="6_1xrg1"]
+[ext_resource type="PackedScene" uid="uid://bssov22o5o2x7" path="res://strike_cast_3d.tscn" id="6_f45yv"]
+[ext_resource type="Script" uid="uid://4yq1rnghdh50" path="res://attacker.gd" id="7_1xrg1"]
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_t5yip"]
+radius = 0.22
+
+[node name="ObjectHolder" type="Node3D" unique_id=1309896110 node_paths=PackedStringArray("animation_player", "hand", "punchable_hand")]
+script = ExtResource("1_md508")
+animation_player = NodePath("ArmAnimationPlayer")
+hand = NodePath("RightArm/PunchableHand")
+drop_sound = ExtResource("2_k7uy5")
+pick_up_sound = ExtResource("3_f45yv")
+punchable_hand = NodePath("RightArm/PunchableHand")
+
+[node name="ArmAnimationPlayer" type="AnimationPlayer" parent="." unique_id=1628881162]
+root_node = NodePath("../RightArm")
+libraries/ = ExtResource("4_1xrg1")
+autoplay = &"idle"
+
+[node name="RightArm" type="Marker3D" parent="." unique_id=1275055931]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.193, 0, -0.197)
+
+[node name="PunchableHand" type="Sprite3D" parent="RightArm" unique_id=1585077204 node_paths=PackedStringArray("punch_strike_cast_3d", "object_holder")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.24437329)
+pixel_size = 0.0015
+texture = ExtResource("5_t5yip")
+script = ExtResource("6_1xrg1")
+punch_strike_cast_3d = NodePath("PunchStrikeCast3D")
+object_holder = NodePath("../..")
+
+[node name="PunchStrikeCast3D" parent="RightArm/PunchableHand" unique_id=1249837876 instance=ExtResource("6_f45yv")]
+shape = SubResource("SphereShape3D_t5yip")
+
+[node name="PunchAttacker" type="Node3D" parent="RightArm/PunchableHand" unique_id=1200844338 node_paths=PackedStringArray("strike_cast")]
+script = ExtResource("7_1xrg1")
+strike_cast = NodePath("../PunchStrikeCast3D")

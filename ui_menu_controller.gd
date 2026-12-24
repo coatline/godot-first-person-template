@@ -36,15 +36,16 @@ func _update_mouse_for_device() -> void:
 	else:
 		Input.set_mouse_mode(Input.MOUSE_MODE_VISIBLE)
 
-func _process(_delta: float) -> void:
-	if Input.is_action_just_pressed("pause"):
-		if current_menu:
-			_handle_menu_close_input()
-		elif pause_menu:
-			push_menu(pause_menu)
-	elif Input.is_action_just_pressed("ui_cancel"):
-		if current_menu:
-			_handle_menu_close_input()
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey:
+		if Input.is_action_just_pressed("pause"):
+			if current_menu:
+				_handle_menu_close_input()
+			elif pause_menu:
+				push_menu(pause_menu)
+		elif Input.is_action_just_pressed("ui_cancel"):
+			if current_menu:
+				_handle_menu_close_input()
 
 func _handle_menu_close_input() -> void:
 	# Skip closing if the menu consumed the input (e.g. Escape was just bound

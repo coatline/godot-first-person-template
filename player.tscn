@@ -1,135 +1,220 @@
 [gd_scene format=3 uid="uid://cvi75e2u0k25n"]
 
-[ext_resource type="Script" uid="uid://mfuv1jcwpkv1" path="res://actor.gd" id="1_yllr7"]
+[ext_resource type="Script" uid="uid://b03rcd2dtudec" path="res://player.gd" id="1_ibah8"]
 [ext_resource type="Script" uid="uid://q5qlqifgvn2h" path="res://player_head.gd" id="2_g1dw6"]
-[ext_resource type="Script" uid="uid://of4ksvaynuu" path="res://player_body.gd" id="2_kb6p2"]
 [ext_resource type="Script" uid="uid://ck05kpgosvju2" path="res://player_interactor.gd" id="3_g1dw6"]
+[ext_resource type="Script" uid="uid://dg88cexlrnobx" path="res://player_mode_manager.gd" id="3_ny14h"]
 [ext_resource type="Script" uid="uid://bpa7wrntg1e50" path="res://footstep_component.gd" id="3_pbfsw"]
 [ext_resource type="Script" uid="uid://biqnnlmc0t5bf" path="res://stamina_component.gd" id="3_q13i1"]
-[ext_resource type="Script" uid="uid://b341iyd6r0kca" path="res://actor_state_machine.gd" id="3_rgyib"]
-[ext_resource type="Script" uid="uid://bax5mqaw2277s" path="res://object_holder.gd" id="4_qjkh3"]
 [ext_resource type="Script" uid="uid://cveu0l20kspqf" path="res://keybind_label.gd" id="4_yw30f"]
-[ext_resource type="Script" uid="uid://bbv7jdx630mhg" path="res://player_brain.gd" id="5_kb6p2"]
 [ext_resource type="Script" uid="uid://3q8juv45pgrc" path="res://camera_shake.gd" id="5_shake"]
+[ext_resource type="Script" uid="uid://cu3ueq1pslkiw" path="res://movement_state_machine.gd" id="7_3iwfv"]
 [ext_resource type="Theme" uid="uid://b4qqmy6vlvjfu" path="res://_resources/themes/ui_theme.tres" id="8_n7ghd"]
+[ext_resource type="Script" uid="uid://8trs7rcghgpb" path="res://walk_movement_state.gd" id="8_qwsg1"]
+[ext_resource type="Script" uid="uid://d32chv65fnvnj" path="res://sprint_movement_state.gd" id="9_1xqrm"]
 [ext_resource type="Script" uid="uid://cgf3rfnwkcmff" path="res://head_bob.gd" id="9_7ahtn"]
 [ext_resource type="Script" uid="uid://cunvt610nr3rx" path="res://_resources/sound.gd" id="9_bwjto"]
+[ext_resource type="Script" uid="uid://dwiyqimyfoquu" path="res://crouch_movement_state.gd" id="10_bfour"]
 [ext_resource type="Script" uid="uid://bfswqbnn1ymxs" path="res://crosshair.gd" id="10_cros"]
 [ext_resource type="Texture2D" uid="uid://ciksmmx2m7wjm" path="res://_assets/OLDsprites/circle.png" id="11_2ieo8"]
-[ext_resource type="AudioStream" uid="uid://l4424gwuukas" path="res://_assets/audio/unused/block-attack.wav" id="12_7lmhl"]
+[ext_resource type="Script" uid="uid://c03qvr3batyq1" path="res://slide_movement_state.gd" id="11_8gr2b"]
 [ext_resource type="Texture2D" uid="uid://dhxqwdx8m0ht8" path="res://_assets/sprites/_ui/stamina-bar.png" id="12_bwjto"]
-[ext_resource type="AudioStream" uid="uid://daj5iwwnjtdea" path="res://_assets/audio/unused/boost-wheel.wav" id="14_dx0e4"]
+[ext_resource type="Script" uid="uid://dtls0pvvgbsa6" path="res://hand_bob.gd" id="13_pgbbb"]
 [ext_resource type="Resource" uid="uid://bli1a5mldlyqq" path="res://_resources/objects/Player.tres" id="15_606se"]
 [ext_resource type="Script" uid="uid://ca5n1s4tm1n5n" path="res://stamina_bar.gd" id="15_op7ga"]
 [ext_resource type="PackedScene" uid="uid://c8r6m4xat2s7x" path="res://registered_object.tscn" id="16_ro1"]
+[ext_resource type="PackedScene" uid="uid://1o006tucpaf" path="res://object_holder.tscn" id="23_1xqrm"]
+[ext_resource type="Script" uid="uid://cmerm3lyj0pu7" path="res://player_object_holder.gd" id="24_ny14h"]
+[ext_resource type="Script" uid="uid://dcstdytmwiccv" path="res://throw_strength_bar.gd" id="25_j5n4i"]
 [ext_resource type="AudioStream" uid="uid://c65vy8xvyjaki" path="res://_assets/audio/hand-friction.wav" id="26_7hik5"]
+[ext_resource type="Script" uid="uid://c4kcp3nr4h4cn" path="res://health.gd" id="32_efrwb"]
+[ext_resource type="Texture2D" uid="uid://b8sp0rjeja8k3" path="res://_assets/sprites/_ui/white-square.png" id="32_ek41f"]
+[ext_resource type="Script" uid="uid://bg1fckc4u8yfr" path="res://player_vision_effects.gd" id="33_ek41f"]
+[ext_resource type="AudioStream" uid="uid://ddinoriybnpt" path="res://_assets/audio/unused/entity-die.wav" id="33_tkwlq"]
+[ext_resource type="AudioStream" uid="uid://dosbmfpo1hgc" path="res://_assets/audio/unused/take-damage.wav" id="34_hl5qd"]
+[ext_resource type="Script" uid="uid://d1v3t02vvr2j4" path="res://actor_bobber.gd" id="37_b88wv"]
+[ext_resource type="Script" uid="uid://ccbgr8bbo3tkm" path="res://player_controller.gd" id="37_khis8"]
 
-[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mwb40"]
-radius = 0.2
-height = 1.1
+[sub_resource type="Resource" id="Resource_hiqhm"]
+script = ExtResource("9_bwjto")
+audio_clips = Array[AudioStream]([ExtResource("33_tkwlq")])
+metadata/_custom_type_script = "uid://cunvt610nr3rx"
+
+[sub_resource type="Resource" id="Resource_efrwb"]
+script = ExtResource("9_bwjto")
+audio_clips = Array[AudioStream]([ExtResource("34_hl5qd")])
+metadata/_custom_type_script = "uid://cunvt610nr3rx"
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_80nbo"]
 radius = 0.2
-height = 1.1
+height = 0.90908206
 
-[sub_resource type="Resource" id="Resource_feb5d"]
-script = ExtResource("9_bwjto")
-audio_clips = Array[AudioStream]([ExtResource("12_7lmhl")])
-metadata/_custom_type_script = "uid://cunvt610nr3rx"
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mwb40"]
+margin = 0.001
+radius = 0.2
+height = 0.9
 
-[sub_resource type="Resource" id="Resource_fc0e3"]
-script = ExtResource("9_bwjto")
-audio_clips = Array[AudioStream]([ExtResource("14_dx0e4")])
-metadata/_custom_type_script = "uid://cunvt610nr3rx"
-
-[node name="Player" type="Node3D" unique_id=693658302 node_paths=PackedStringArray("registered_object", "state_machine", "object_holder", "interactor", "brain", "body", "head") groups=["saveable"]]
-script = ExtResource("1_yllr7")
-registered_object = NodePath("Player/RegisteredObject")
-state_machine = NodePath("Player/StateMachine")
-object_holder = NodePath("Player/Head/RightHand")
-interactor = NodePath("Player/Head/Camera3D/InteractRaycast")
-brain = NodePath("Player/Brain")
-body = NodePath("Player")
-head = NodePath("Player/Head")
-
-[node name="Player" type="CharacterBody3D" parent="." unique_id=1188650859 node_paths=PackedStringArray("head", "actor", "ground_raycast", "stamina_component", "collision_shape", "slide_sound_player")]
-script = ExtResource("2_kb6p2")
-head = NodePath("Head")
-actor = NodePath("..")
-ground_raycast = NodePath("GroundRaycast")
+[node name="Player" type="CharacterBody3D" unique_id=1188650859 node_paths=PackedStringArray("mode_manager", "object_holder", "health", "movement_state_machine", "player_controller", "stamina_component", "walk_movement_state", "registered_object", "player_head", "interactor") groups=["attackable", "player_team", "saveable"]]
+collision_layer = 8
+collision_mask = 9
+script = ExtResource("1_ibah8")
+movement_state_machine = NodePath("MovementStateMachine")
+player_controller = NodePath("PlayerController")
 stamina_component = NodePath("StaminaComponent")
-collision_shape = NodePath("CollisionShape3D")
-slide_sound_player = NodePath("SlideSoundPlayer")
+walk_movement_state = NodePath("MovementStateMachine/WalkMovementState")
+registered_object = NodePath("RegisteredObject")
+player_head = NodePath("Head")
+interactor = NodePath("Head/HeadOffset/Camera3D/InteractRaycast")
+mode_manager = NodePath("PlayerModeMachine")
+object_holder = NodePath("Head/HeadOffset/Camera3D/PlayerObjectHolder")
+health = NodePath("Health")
 
-[node name="FootstepComponent" type="Node" parent="Player" unique_id=1928621636 node_paths=PackedStringArray("actor_body", "ground_raycast")]
+[node name="PlayerController" type="Node" parent="." unique_id=910801088 node_paths=PackedStringArray("player", "player_head", "mode_manager", "object_holder", "movement_state_machine", "stamina_component", "interactor")]
+script = ExtResource("37_khis8")
+player = NodePath("..")
+player_head = NodePath("../Head")
+mode_manager = NodePath("../PlayerModeMachine")
+object_holder = NodePath("../Head/HeadOffset/Camera3D/PlayerObjectHolder")
+movement_state_machine = NodePath("../MovementStateMachine")
+stamina_component = NodePath("../StaminaComponent")
+interactor = NodePath("../Head/HeadOffset/Camera3D/InteractRaycast")
+
+[node name="PlayerModeMachine" type="Node" parent="." unique_id=1816338607 node_paths=PackedStringArray("player_controller", "health")]
+script = ExtResource("3_ny14h")
+player_controller = NodePath("../PlayerController")
+health = NodePath("../Health")
+
+[node name="Health" type="Node" parent="." unique_id=1296243176 node_paths=PackedStringArray("body", "root_node")]
+script = ExtResource("32_efrwb")
+body = NodePath("..")
+destroy_root_on_death = false
+sound_on_death = SubResource("Resource_hiqhm")
+sound_on_hurt = SubResource("Resource_efrwb")
+root_node = NodePath("..")
+
+[node name="MovementStateMachine" type="Node" parent="." unique_id=459978099 node_paths=PackedStringArray("sprint_state", "walk_state", "crouch_state", "slide_state", "head", "body", "ground_raycast", "collision_shape")]
+script = ExtResource("7_3iwfv")
+sprint_state = NodePath("SprintMovementState")
+walk_state = NodePath("WalkMovementState")
+crouch_state = NodePath("CrouchMovementState")
+slide_state = NodePath("SlideMovementState")
+slide_start_speed = 8.0
+head = NodePath("../Head")
+body = NodePath("..")
+ground_raycast = NodePath("../GroundRaycast")
+collision_shape = NodePath("../CollisionShape3D")
+
+[node name="WalkMovementState" type="Node" parent="MovementStateMachine" unique_id=82965029 node_paths=PackedStringArray("sprint_state", "state_machine")]
+script = ExtResource("8_qwsg1")
+sprint_state = NodePath("../SprintMovementState")
+state_machine = NodePath("..")
+
+[node name="SprintMovementState" type="Node" parent="MovementStateMachine" unique_id=589753093 node_paths=PackedStringArray("walk_state", "crouch_state", "stamina_component", "state_machine")]
+script = ExtResource("9_1xqrm")
+walk_state = NodePath("../WalkMovementState")
+crouch_state = NodePath("../CrouchMovementState")
+stamina_component = NodePath("../../StaminaComponent")
+state_machine = NodePath("..")
+
+[node name="CrouchMovementState" type="Node" parent="MovementStateMachine" unique_id=307971622 node_paths=PackedStringArray("state_machine", "walk_state", "collision_shape")]
+script = ExtResource("10_bfour")
+state_machine = NodePath("..")
+walk_state = NodePath("../WalkMovementState")
+collision_shape = NodePath("../../CollisionShape3D")
+
+[node name="SlideMovementState" type="Node" parent="MovementStateMachine" unique_id=1040619270 node_paths=PackedStringArray("slide_sound_player", "walk_movement_state", "crouch_movement_state", "state_machine", "stamina_component")]
+script = ExtResource("11_8gr2b")
+slide_sound_player = NodePath("SlideSoundPlayer")
+walk_movement_state = NodePath("../WalkMovementState")
+crouch_movement_state = NodePath("../CrouchMovementState")
+state_machine = NodePath("..")
+stamina_component = NodePath("../../StaminaComponent")
+
+[node name="SlideSoundPlayer" type="AudioStreamPlayer3D" parent="MovementStateMachine/SlideMovementState" unique_id=1590004308]
+stream = ExtResource("26_7hik5")
+attenuation_model = 3
+volume_db = 9.231
+bus = &"Sound"
+
+[node name="FootstepComponent" type="Node" parent="." unique_id=1928621636 node_paths=PackedStringArray("state_machine", "ground_raycast")]
 script = ExtResource("3_pbfsw")
-actor_body = NodePath("..")
+state_machine = NodePath("../MovementStateMachine")
 ground_raycast = NodePath("../GroundRaycast")
 
-[node name="StaminaComponent" type="Node" parent="Player" unique_id=1574002366]
+[node name="StaminaComponent" type="Node" parent="." unique_id=1574002366]
 script = ExtResource("3_q13i1")
 max_stamina = 3.0
 regen_delay = 1.5
 regen_time = 2.0
 
-[node name="StateMachine" type="Node" parent="Player" unique_id=527175983]
-script = ExtResource("3_rgyib")
+[node name="ActorBobber" type="Node" parent="." unique_id=381062511 node_paths=PackedStringArray("movement_state_machine")]
+script = ExtResource("37_b88wv")
+movement_state_machine = NodePath("../MovementStateMachine")
 
-[node name="Brain" type="Node" parent="Player" unique_id=910801088 node_paths=PackedStringArray("player_body", "player_actor")]
-script = ExtResource("5_kb6p2")
-player_body = NodePath("..")
-player_actor = NodePath("../..")
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player" unique_id=1336900411]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
-shape = SubResource("CapsuleShape3D_mwb40")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/CollisionShape3D" unique_id=1799772422]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1799772422]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.46532026, 0)
 layers = 2
 mesh = SubResource("CapsuleMesh_80nbo")
 
-[node name="GroundRaycast" type="RayCast3D" parent="Player" unique_id=1100302793]
-target_position = Vector3(0, -0.1, 0)
-hit_from_inside = true
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1336900411]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45750776, 0)
+shape = SubResource("CapsuleShape3D_mwb40")
 
-[node name="Head" type="Node3D" parent="Player" unique_id=1474192869]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+[node name="Head" type="Node3D" parent="." unique_id=1474192869 node_paths=PackedStringArray("movement_state_machine", "sprint_state", "walk_state", "camera", "character_body_3d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.78007305, 0)
 script = ExtResource("2_g1dw6")
+movement_state_machine = NodePath("../MovementStateMachine")
+sprint_state = NodePath("../MovementStateMachine/SprintMovementState")
+walk_state = NodePath("../MovementStateMachine/WalkMovementState")
+camera = NodePath("HeadOffset/Camera3D")
+character_body_3d = NodePath("..")
 
-[node name="HeadBob" type="Node" parent="Player/Head" unique_id=1631919419 node_paths=PackedStringArray("actor_body", "head_node")]
+[node name="HeadBob" type="Node" parent="Head" unique_id=1631919419 node_paths=PackedStringArray("head_offset_node", "actor_bobber")]
 script = ExtResource("9_7ahtn")
-actor_body = NodePath("../..")
-head_node = NodePath("..")
+head_offset_node = NodePath("../HeadOffset")
+actor_bobber = NodePath("../../ActorBobber")
 
-[node name="Camera3D" type="Camera3D" parent="Player/Head" unique_id=231934027]
+[node name="HandBob" type="Node" parent="Head" unique_id=1707413903 node_paths=PackedStringArray("body", "hand_node", "actor_bobber")]
+script = ExtResource("13_pgbbb")
+body = NodePath("../..")
+hand_node = NodePath("../HeadOffset/Camera3D/PlayerObjectHolder/RightArm/PunchableHand")
+actor_bobber = NodePath("../../ActorBobber")
+
+[node name="HeadOffset" type="Node3D" parent="Head" unique_id=1867982104]
+
+[node name="Camera3D" type="Camera3D" parent="Head/HeadOffset" unique_id=231934027]
 cull_mask = 1048573
 current = true
 
-[node name="CameraShake" type="Node" parent="Player/Head/Camera3D" unique_id=846512911 node_paths=PackedStringArray("target")]
+[node name="CameraShake" type="Node" parent="Head/HeadOffset/Camera3D" unique_id=846512911 node_paths=PackedStringArray("target")]
 script = ExtResource("5_shake")
 target = NodePath("..")
 
-[node name="InteractRaycast" type="RayCast3D" parent="Player/Head/Camera3D" unique_id=833459054 node_paths=PackedStringArray("keybinds_label", "raycast", "object_holder", "actor")]
+[node name="InteractRaycast" type="RayCast3D" parent="Head/HeadOffset/Camera3D" unique_id=833459054 node_paths=PackedStringArray("keybinds_label", "raycast", "object_holder", "head", "actor")]
 target_position = Vector3(0, 0, -1)
 collision_mask = 2
 script = ExtResource("3_g1dw6")
-keybinds_label = NodePath("../../../CanvasLayer/Keybind")
+interact_distance = 1.5
+keybinds_label = NodePath("../../../../CanvasLayer/Keybind")
 raycast = NodePath(".")
-object_holder = NodePath("../../RightHand")
+object_holder = NodePath("../PlayerObjectHolder")
+head = NodePath("../../..")
 actor = NodePath("../../../..")
 
-[node name="RightHand" type="Node3D" parent="Player/Head" unique_id=382359678 node_paths=PackedStringArray("hand", "actor_body", "head_bob")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.100359276, -0.22098517, -0.44105816)
-script = ExtResource("4_qjkh3")
-hand = NodePath(".")
-drop_sound = SubResource("Resource_feb5d")
-pick_up_sound = SubResource("Resource_fc0e3")
-actor_body = NodePath("../..")
-head_bob = NodePath("../HeadBob")
+[node name="PlayerObjectHolder" parent="Head/HeadOffset/Camera3D" unique_id=1309896110 node_paths=PackedStringArray("stamina_component", "source_actor", "character_body_3d") instance=ExtResource("23_1xqrm")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.27667606, 0)
+script = ExtResource("24_ny14h")
+stamina_component = NodePath("../../../../StaminaComponent")
+source_actor = NodePath("../../../..")
+character_body_3d = NodePath("../../../..")
 
-[node name="CanvasLayer" type="CanvasLayer" parent="Player" unique_id=63278844]
+[node name="GroundRaycast" type="RayCast3D" parent="." unique_id=1100302793]
+target_position = Vector3(0, -0.1, 0)
+hit_from_inside = true
 
-[node name="Keybind" type="RichTextLabel" parent="Player/CanvasLayer" unique_id=170572002]
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=63278844]
+
+[node name="Keybind" type="RichTextLabel" parent="CanvasLayer" unique_id=170572002]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -147,7 +232,7 @@ horizontal_alignment = 1
 vertical_alignment = 2
 script = ExtResource("4_yw30f")
 
-[node name="Crosshair" type="TextureRect" parent="Player/CanvasLayer" unique_id=711398983 node_paths=PackedStringArray("interactor")]
+[node name="Crosshair" type="TextureRect" parent="CanvasLayer" unique_id=711398983 node_paths=PackedStringArray("interactor")]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
@@ -165,20 +250,20 @@ size_flags_vertical = 4
 texture = ExtResource("11_2ieo8")
 expand_mode = 1
 script = ExtResource("10_cros")
-interactor = NodePath("../../Head/Camera3D/InteractRaycast")
+interactor = NodePath("../../Head/HeadOffset/Camera3D/InteractRaycast")
 hovered_scale = 1.1
 
-[node name="StaminaBar" type="TextureProgressBar" parent="Player/CanvasLayer/Crosshair" unique_id=463957066 node_paths=PackedStringArray("stamina_component", "remnant_bar")]
+[node name="StaminaBar" type="TextureProgressBar" parent="CanvasLayer/Crosshair" unique_id=463957066 node_paths=PackedStringArray("stamina_component", "remnant_bar")]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -6.0
-offset_top = -6.0
-offset_right = 6.0
-offset_bottom = 6.0
+offset_left = -9.0
+offset_top = -9.0
+offset_right = 9.0
+offset_bottom = 9.0
 grow_horizontal = 2
 grow_vertical = 2
 value = 100.0
@@ -189,7 +274,7 @@ script = ExtResource("15_op7ga")
 stamina_component = NodePath("../../../StaminaComponent")
 remnant_bar = NodePath("StaminaRemnant")
 
-[node name="StaminaRemnant" type="TextureProgressBar" parent="Player/CanvasLayer/Crosshair/StaminaBar" unique_id=2134567891]
+[node name="StaminaRemnant" type="TextureProgressBar" parent="CanvasLayer/Crosshair/StaminaBar" unique_id=2134567891]
 modulate = Color(1, 0.8509804, 0.3019608, 0.7176471)
 show_behind_parent = true
 layout_mode = 1
@@ -203,12 +288,67 @@ fill_mode = 4
 nine_patch_stretch = true
 texture_progress = ExtResource("12_bwjto")
 
-[node name="RegisteredObject" parent="Player" unique_id=876014778 node_paths=PackedStringArray("root") instance=ExtResource("16_ro1")]
+[node name="ThrowStrengthBar" type="TextureProgressBar" parent="CanvasLayer/Crosshair" unique_id=637903893 node_paths=PackedStringArray("object_holder")]
+self_modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -5.0
+offset_top = -5.0
+offset_right = 5.0
+offset_bottom = 5.0
+grow_horizontal = 2
+grow_vertical = 2
+max_value = 1.0
+step = 0.001
+fill_mode = 4
+nine_patch_stretch = true
+texture_progress = ExtResource("12_bwjto")
+script = ExtResource("25_j5n4i")
+object_holder = NodePath("../../../Head/HeadOffset/Camera3D/PlayerObjectHolder")
+
+[node name="PlayerVisionEffects" type="Control" parent="CanvasLayer" unique_id=1260192019 node_paths=PackedStringArray("eyes_texture", "blood_texture", "health")]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("33_ek41f")
+eyes_texture = NodePath("EyesTexture")
+blood_texture = NodePath("BloodTexture")
+health = NodePath("../../Health")
+
+[node name="BloodTexture" type="TextureRect" parent="CanvasLayer/PlayerVisionEffects" unique_id=1089105066]
+self_modulate = Color(0.3940178, 0, 0.07099768, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("32_ek41f")
+
+[node name="EyesTexture" type="TextureRect" parent="CanvasLayer/PlayerVisionEffects" unique_id=612766718]
+self_modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("32_ek41f")
+
+[node name="RegisteredObject" parent="." unique_id=876014778 node_paths=PackedStringArray("root") instance=ExtResource("16_ro1")]
 type = ExtResource("15_606se")
-root = NodePath("../..")
+root = NodePath("..")
 unique_id = "player"
 
-[node name="SlideSoundPlayer" type="AudioStreamPlayer3D" parent="Player" unique_id=1590004308]
-stream = ExtResource("26_7hik5")
-volume_db = 9.231
-bus = &"Sound"
+[editable path="Head/HeadOffset/Camera3D/PlayerObjectHolder"]

@@ -6,6 +6,5 @@
 [resource]
 script = ExtResource("4_4flp7")
 audio_clips = Array[AudioStream]([ExtResource("1_ylc6d")])
-pitch_variation = 0.15
 name = "grass_footstep"
 metadata/_custom_type_script = "uid://cunvt610nr3rx"

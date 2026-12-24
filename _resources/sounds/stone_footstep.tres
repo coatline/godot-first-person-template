@@ -6,6 +6,5 @@
 [resource]
 script = ExtResource("2_bxktp")
 audio_clips = Array[AudioStream]([ExtResource("1_7tb0v")])
-pitch_variation = 0.15
 name = "stone_footstep"
 metadata/_custom_type_script = "uid://cunvt610nr3rx"

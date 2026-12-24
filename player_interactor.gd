@@ -1,3 +1,4 @@
+
 extends Interactor
 class_name PlayerInteractor
 
@@ -8,40 +9,66 @@ class_name PlayerInteractor
 signal hover_changed(interactable: Interactable)
 
 var hovered_object: Interactable = null
+var interaction_available: bool = true
 
-func _physics_process(delta):
+func _physics_process(_delta: float) -> void:
+	if interaction_available == false:
+		_clear_hover()
+		return
+	
 	raycast.target_position = -raycast.transform.basis.z * interact_distance
 	raycast.force_raycast_update()
+
+	if not raycast.is_colliding():
+		_clear_hover()
+		return
+
+	var collider: Object = raycast.get_collider()
+	var interactable: Interactable = null
+
+	while collider is Node:
+		interactable = collider as Interactable
+		if interactable == null and collider.is_in_group("interactable"):
+			for child: Node in collider.get_children():
+				if child is Interactable:
+					interactable = child
+					break
+		if interactable != null:
+			break
+		collider = collider.get_parent()
 	
-	if raycast.is_colliding():
-		var collider = raycast.get_collider()
-		var interactable: Interactable = null
-	
-		while collider:
-			interactable = collider as Interactable
-			if interactable:
-				break
-			collider = collider.get_parent()
+	if interactable != null and interactable.can_interact(self):
+		if hovered_object != interactable:
+			hovered_object = interactable
+			hover_changed.emit(hovered_object)
 		
-		if interactable:
-			if interactable.can_interact(self):
-				if hovered_object != interactable:
-					hovered_object = interactable
-					hover_changed.emit(hovered_object)
-				
-				if Input.is_action_just_pressed("interact"):
-					keybinds_label.hide_keybind("interact")
-					try_interact_with(interactable)
-				else:
-					keybinds_label.show_keybind(interactable.interact_text(self), "interact")
-				
-				return
+		keybinds_label.show_keybind(interactable.interact_text(self), "interact")
+		return
 	
 	_clear_hover()
 
-func _clear_hover():
-	if hovered_object:
+func try_interact() -> void:
+	if interaction_available == false or hovered_object == null:
+		return
+	
+	if not is_instance_valid(hovered_object) or not hovered_object.can_interact(self):
+		_clear_hover()
+		return
+	
+	keybinds_label.hide_keybind("interact")
+	try_interact_with(hovered_object)
+
+func set_interaction_available(available: bool) -> void:
+	if interaction_available == available:
+		return
+	
+	interaction_available = available
+
+	if available == false:
+		_clear_hover()
+
+func _clear_hover() -> void:
+	if hovered_object != null:
 		hovered_object = null
 		hover_changed.emit(null)
-	
 	keybinds_label.hide_keybind("interact")

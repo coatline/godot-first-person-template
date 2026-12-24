@@ -4,6 +4,8 @@ class_name GameSaveManager
 const SAVE_PATH = "user://savegame.json"
 static var I: GameSaveManager
 
+signal game_loaded()
+
 func _ready() -> void:
 	I = self
 
@@ -45,6 +47,8 @@ func load_game():
 	
 	for obj_data in save_data.world_objects:
 		spawn_from_save(obj_data)
+
+	game_loaded.emit()
 
 func spawn_from_save(obj_data: Dictionary):
 	var uuid: String = obj_data["uuid"]
