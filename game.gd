@@ -7,12 +7,9 @@ class_name Game
 var spawn_position: Vector3
 
 func _ready() -> void:
-	if player:
-		spawn_position = player.pos
-		_bind_player(player)
-
-	if GameSaveManager.I:
-		GameSaveManager.I.game_loaded.connect(_on_game_loaded)
+	spawn_position = player.pos
+	_bind_player(player)
+	GameSaveManager.I.game_loaded.connect(_on_game_loaded)
 
 func _bind_player(new_player: Player) -> void:
 	if new_player == null:

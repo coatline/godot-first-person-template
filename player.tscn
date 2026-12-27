@@ -202,7 +202,7 @@ head = NodePath("../../..")
 actor = NodePath("../../../..")
 
 [node name="PlayerObjectHolder" parent="Head/HeadOffset/Camera3D" unique_id=1309896110 node_paths=PackedStringArray("stamina_component", "source_actor", "character_body_3d") instance=ExtResource("23_1xqrm")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.07074827, -0.41940558, -0.2447241)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.071, -0.419, 0)
 script = ExtResource("24_ny14h")
 stamina_component = NodePath("../../../../StaminaComponent")
 source_actor = NodePath("../../../..")

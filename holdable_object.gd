@@ -87,8 +87,8 @@ func try_use(_direction: Vector3, _delta: float, _started: bool = false, _finish
 		object_holder.try_punch()
 
 func can_interact(interactor: Interactor) -> bool:
-	#return not interactor.object_holder.has_item() and cannot_interact == false
-	return cannot_interact == false
+	return cannot_interact == false and object_holder == null
+
 
 func _exit_tree():
 	destroyed.emit()
